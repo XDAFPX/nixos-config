@@ -1,10 +1,9 @@
 { self, inputs, ... }: {
   # This is your system configuration entry-point
-  flake.nixosConfigurations.nexus = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations."bobber-deluxe" = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       self.nixosModules.nexusModule
       self.nixosModules.myHomeManager
-      inputs.nixos-hardware.nixosModules.asus-fx506hm
 
       # inputs.qylock.nixosModules.default ({ pkgs, ... }: {
       #   services.displayManager.sddm.enable = true;
@@ -41,25 +40,12 @@
       inputs.sops-nix.nixosModules.sops
     ];
 
-    nixpkgs.config.permittedInsecurePackages = [
-                "clion-2026.2.4.1"
-    ];
-    # kys
-
-    sops = {
-      defaultSopsFile = ./../../../secrets/secrets.yaml;
-      defaultSopsFormat = "yaml";
-      age.keyFile = "/home/tem/.config/sops/age/keys.txt";
-      secrets = {
-        tailscale = { };
-      };
-    };
 
     # Bootloader.
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    networking.hostName = "nexus"; # Define your hostname.
+    networking.hostName = "bobber-deluxe"; # Define your hostname.
     # networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
     # Configure network proxy if necessary
@@ -120,7 +106,6 @@
     # Configure keymap in X11
     services.xserver.xkb = {
       layout = "us,us";
-      variant = "colemak_dh,";
     };
 
     # Enable CUPS to print documents.
@@ -143,9 +128,9 @@
     };
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
-    users.users."tem" = {
+    users.users."gamer" = {
       isNormalUser = true;
-      description = "tem";
+      description = "I'm a great cool";
       extraGroups = [ "networkmanager" "wheel" "libvirtd" "cdemu" "cdrom" "docker" ];
       packages = with pkgs; [
         # kdePackages.kate
@@ -160,21 +145,11 @@
     # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
 
-    services = {
-      tailscale = {
-        enable = true;
-        authKeyFile = "/run/secrets/tailscale";
-      };
-      asusd.enable = true;
-      cloudflare-warp.enable = true;
-    };
 
-    hardware.asus.battery = {
-      chargeUpto             = 80;   # Maximum level of charge for your battery, as a percentage.
-      enableChargeUptoScript = true; # Whether to add charge-upto to environment.systemPackages. `charge-upto 85` temporarily sets the charge limit to 85%.
-    };
+
 
     environment.systemPackages = with pkgs; [
+      gh
       gcc
       gnumake
       telegram-desktop
@@ -183,13 +158,11 @@
       steam
       helium
       neovim
-      sops
-      anki
       ffmpeg
     ];
 
     programs.virt-manager.enable = true;
-    users.groups.libvirtd.members = ["tem"];
+    users.groups.libvirtd.members = ["gamer"];
     virtualisation.libvirtd = {
 	enable = true;
 	qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
@@ -214,7 +187,7 @@
 
     # programs.cdemu.enable = true;
 
-    users.extraUsers.tem = {
+    users.extraUsers.gamer = {
       shell = pkgs.fish;
     };
 
@@ -237,7 +210,10 @@
     # };
 
     # Enable OpenSSH daemon.
-    # services.openssh.enable = true;
+    services.openssh = {
+	enable =true;
+	settings.PermitRootLogin = "no";
+    };
 
     # Open ports in the firewall.
     # networking.firewall.allowedTCPPorts = [ ... ];
@@ -250,49 +226,6 @@
     # were taken.
     system.stateVersion = "26.05"; # Did you read the comment?
 
-    # === NVIDIA CONFIGURATION FOR LAPTOP ===
-		  hardware.graphics = {
-		    enable = true;
-		    enable32Bit = true;
-		  };
-
-		#   services.xserver.videoDrivers = [ "modesetting./.nvidia" ];
-		#
-		#   hardware.nvidia = {
-		#     modesetting.enable = true;
-		#     nvidiaSettings = true;
-		#     open = true;
-		#     # package = config.boot.kernelPackages.nvidiaPackages.stable;
-		#
-		#     prime = {
-		#       # sync.enable = true; # The stable solution
-		# offload = {
-		#     	  enable = true;
-		#     	  enableOffloadCmd = true;
-		#   	};
-		#
-		#       intelBusId = "PCI:0:2:0";
-		#       nvidiaBusId = "PCI:1:0:0";
-		#     };
-		#   };
-		#
-		#   boot.extraModprobeConfig = ''
-		#     blacklist nouveau
-		#     options nouveau modeset=0
-		#   '';
-		#
-		#   services.udev.extraRules = ''
-		#     # Remove NVIDIA USB xHCI Host Controller devices, if present
-		#     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}=./.
-		#     # Remove NVIDIA USB Type-C UCSI devices, if present
-		#     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}=./.
-		#     # Remove NVIDIA Audio devices, if present
-		#     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}=./.
-		#     # Remove NVIDIA VGA/3D controller devices
-		#     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}=./.
-		#   '';
-		#   boot.blacklistedKernelModules = [ "nouveau./.nvidia./.nvidia_drm./.nvidia_modeset" ];
-    # === END OF NVIDIA CONFIGURATION ===
 
     services.xserver.xkb.options = "ctrl:nocaps";
     console.useXkbConfig = true;
@@ -311,28 +244,9 @@
     powerManagement.enable = true;
     services.thermald.enable = true;
     powerManagement.powertop.enable = true;
-    # services.tlp = {
-    #   enable = true;
-    #   settings = {
-    # 	CPU_SCALING_GOVERNOR_ON_AC = "performance";
-    # 	CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-    #
-    # 	CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-    # 	CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-    #
-    # 	CPU_MIN_PERF_ON_AC = 0;
-    # 	CPU_MAX_PERF_ON_AC = 100;
-    # 	CPU_MIN_PERF_ON_BAT = 0;
-    # 	CPU_MAX_PERF_ON_BAT = 20;
-    #
-    # 	# Optional helps save long term battery health
-    #     START_CHARGE_THRESH_BAT0 = 40; # 40 and below it starts to charge
-    #     STOP_CHARGE_THRESH_BAT0 = 80;  # 80 and above it stops charging
-    #   };
-    # };
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-    home-manager.users.tem = self.homeModules.temModule;
+    home-manager.users.gamer = self.homeModules.gamerModule;
   };
 }

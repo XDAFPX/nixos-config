@@ -255,7 +255,6 @@ hl.animation({
 hl.config({
     input = {
         kb_layout  = "us,ua",
-	kb_variant = "colemak_dh,",
 	kb_options = "ctrl:nocaps",
         numlock_by_default = true,
         repeat_delay = 250,

@@ -2,20 +2,20 @@
 
   # This is your standalone home-manager configuration, meant to be used on non-nixos machines
   # with the home-manager command
-  flake.homeConfigurations.tem = inputs.home-manager.lib.homeManagerConfiguration {
+  flake.homeConfigurations.gamer = inputs.home-manager.lib.homeManagerConfiguration {
     pkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
     modules = [
-      self.homeModules.temModule
+      self.homeModules.gamerModule
       {
-        home.username = "tem";
-        home.homeDirectory = "/home/tem";
+        home.username = "gamer";
+        home.homeDirectory = "/home/gamer";
       }
     ];
   };
 
   # This is your home.nix, your module where you configure home-manager
   # It's imported both in standalone configuration above, and in your nixos configuration
-  flake.homeModules.temModule = { pkgs, inputs, ... }:
+  flake.homeModules.gamerModule = { pkgs, inputs, ... }:
   let
     # 1. Define the path to your programs directory
     programsDir = ./../../../config;
@@ -36,42 +36,25 @@
     ] ++ programImports; # straight out of ilyamiro's config
     # Home Manager needs a bit of information about you and the
     # paths it should manage.
-    home.username = "tem";
-    home.homeDirectory = "/home/tem";
+    home.username = "gamer";
+    home.homeDirectory = "/home/gamer";
   
     home.packages = with pkgs; [                               
       # my shit
-      cudaPackages.cudatoolkit
-      llama-cpp-cuda
-	
       mpv
       yt-dlp
       ffmpeg
       git
-      # godot3
-      godot
-      localsend
       aseprite
-      w3m
       btop
       fastfetch
       vlc
       unrar
-      obs-studio
       libreoffice
-      # amberol
       obsidian
       steam-run
-      thunderbird
-      cloudflare-warp
-      zoom-us
-      clion
-      typst-live
-      qbittorrent
       kew
-
       cliphist
-      # kdePackages.knewstuff
       ntfs3g
       udiskie
       grim
@@ -79,7 +62,6 @@
       libnotify
       dbus
       xlsclients
-      # kdePackages.kconfig
       lxqt.pavucontrol-qt
       wireplumber
       libdbusmenu-gtk3
