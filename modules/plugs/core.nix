@@ -3,8 +3,8 @@
   flake.nixosModules.core = { pkgs, ... }: {
 
 
-    # # --- OS ---
-    # system.stateVersion = "26.05";  EACH HOST DEFINES IT BY HIM SELF
+    #  --- OS ---
+    # system.stateVersion = "26.05";  EACH HOST DEFINES IT BY HIMSELF
 
     # --- nix ---
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -28,5 +28,9 @@
 	settings.PermitRootLogin = "no";
     };
 
+    # --- apps ---
+    imports = [
+      self.nixosModules.core_apps
+    ];
   };
 }

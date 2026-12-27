@@ -5,6 +5,11 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+
+    kitty-config = {
+      url = "github:XDAFPX/KittyConfig";
+      flake = false;
+    };
     nvim-config = {
       url = "github:XDAFPX/MyNvimConfig";
       flake = false;

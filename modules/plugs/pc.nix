@@ -1,9 +1,14 @@
-# PC
+# LILITH
 { inputs, self, ... }: {
   flake.nixosModules.pc = { pkgs, ... }: {
-    # --- CORE ---
     imports = [
+      # --- CORE ---
       self.nixosModules.core
+
+
+      # --- APPS ---
+
+      self.nixosModules.pc_apps
     ];
 
 
@@ -29,10 +34,11 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+    }
 
 
-
-
+    # --- misc ---
+    console.useXkbConfig = true;
 
   };
 }
