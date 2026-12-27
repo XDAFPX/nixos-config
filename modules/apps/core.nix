@@ -20,6 +20,7 @@
     # --- custom ---
 
     imports = [
+      self.nixosModules.home
       self.nixosModules.nvim_app
       self.nixosModules.fastfetch_app
       self.nixosModules.fish_app
