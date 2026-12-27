@@ -1,6 +1,5 @@
 {  ... }: {
-	flake.nixosModules.user_std = {
-		users.users."gamer" = {
+	flake.nixosModules.user_std = {config, ...}: {	users.users."gamer" = {
 			isNormalUser = true;
 			description = "I'm a great cool";
 			extraGroups = [ "networkmanager" "wheel" ];

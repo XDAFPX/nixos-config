@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.fastfech_app = { pkgs, ... }: {
+  flake.nixosModules.fastfetch_app = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       fastfetch
     ];
