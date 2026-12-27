@@ -4,40 +4,10 @@
     modules = [
       self.nixosModules.nexusModule
       self.nixosModules.myHomeManager
-
-      # inputs.qylock.nixosModules.default ({ pkgs, ... }: {
-      #   services.displayManager.sddm.enable = true;
-      #   services.displayManager.sddm.wayland.enable = true;
-      #
-      #   programs.qylock = {
-      #     enable = true;
-      #     theme = "man-bicycle"; # any directory name under themes/
-      #     # sddm.enable = true;     # installs theme + sets it active (default)
-      #     # quickshell.enable = true; # adds `qylock-lock` to PATH (default)
-      #
-      #     # Optional per-theme tweaks (replaces the interactive prompts):
-      #     /*
-      #     themeOptions = {
-      #       terraria.backgroundMode = "time"; # time | random | static
-      #       Genshin.backgroundMode = "time";
-      #       clockwork.orbital = {
-      #         themeMode = "dark";
-      #         enableWindup = true;
-      #       };
-      #       osu.gameMode = "menu"; # menu | game
-      #     };
-      #     */
-      #   };
-      # })
     ];
   };
-
-  # This is your configuration.nix, a place where you configure your system
-  # You can place it in a separate file.
   flake.nixosModules.nexusModule = { pkgs, config, ... }: {
     imports = [
-      # Include the results of the hardware scan.
-      inputs.sops-nix.nixosModules.sops
     ];
 
 
@@ -46,19 +16,11 @@
     boot.loader.efi.canTouchEfiVariables = true;
 
     networking.hostName = "bobber-deluxe"; # Define your hostname.
-    # networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
-    # Configure network proxy if necessary
-    # networking.proxy.default = "http://user:password@proxy:port/";
-    # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-    # Enable networking
     networking.networkmanager.enable = true;
 
-    # Set your time zone.
     time.timeZone = "Europe/Kyiv";
 
-    # Select internationalisation properties.
     i18n.defaultLocale = "pl_PL.UTF-8";
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "uk_UA.UTF-8";
@@ -72,26 +34,7 @@
       LC_TIME = "uk_UA.UTF-8";
     };
 
-    # Enable the X11 windowing system.
-    # You can disable this if you're only using the Wayland session.
-    # services.xserver.enable = true;
-		
-    # obs virtual cam (ts got broken after an update)
-    # boot.extraModulePackages = with config.boot.kernelPackages; [
-    #   v4l2loopback
-    # ];
-    
-    # boot.kernelModules = [
-    #   "v4l2loopback"
-    # ];
-
-    # boot.extraModprobeConfig = ''
-    #   options v4l2loopback exclusive_caps=1 card_label="Virtual Camera"
-    # '';
-
-    # Enable KDE Plasma Desktop Environment.
     services.displayManager.ly.enable = true;
-    # services.displayManager.sddm.wayland.enable = true;
     services.desktopManager.plasma6.enable = true;
     environment.plasma6.excludePackages = with pkgs.kdePackages; [ 
       discover
@@ -155,7 +98,6 @@
       telegram-desktop
       vesktop	
       wineWow64Packages.stable
-      steam
       helium
       neovim
       ffmpeg

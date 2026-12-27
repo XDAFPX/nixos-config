@@ -132,6 +132,9 @@
       })
       ];
 
+    xdg.configFile."nvim".source = inputs.nvim-config;
+    xdg.configFile."fastfetch".source = inputs.fastfetch-config;
+
     programs.kitty = {
       enable = true;
       settings = {
