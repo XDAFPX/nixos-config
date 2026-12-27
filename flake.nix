@@ -1,5 +1,5 @@
 {
-  description = "";
+  description = "my ultimate nixos config! BITCHES";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
@@ -35,27 +35,6 @@
     };
   };
 
-  outputs = { self, nixpkgs, flake-parts, sops-nix, home-manager, quickshell, qylock, nixos-hardware, ... } @ inputs: flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);/*: {
-    
-    perSystem = { self', inputs', pkgs, system }: {
-      packages = {
-        illogical-impulse-quickshell-wrapper = pkgs.callPackage ./config/quickshell/build.nix {
-          quickshell = inputs'.quickshell;
-	};
-      };
-      /*nixosConfigurations.nexus = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-	modules = [ 
-	  ./configuration.nix
-	  sops-nix.nixosModules.sops
-	  home-manager.nixosModules.home-manager {
-	    home-manager.useGlobalPkgs = true;
-	    home-manager.useUserPackages = true;
-	    home-manager.extraSpecialArgs = { inherit inputs; inherit quickshell; };
-	    home-manager.users.tem = ./home.nix;
-	    home-manager.backupFileExtension = "bak";
-	  }
-	];
-      };
-    };*/
-}
+outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+
+  }
