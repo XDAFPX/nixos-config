@@ -6,6 +6,11 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
+    yorha-grub = {
+      url = "github:OliveThePuffin/yorha-grub-theme";
+      flake = false;
+    };
+
     kitty-config = {
       url = "github:XDAFPX/KittyConfig";
       flake = false;

@@ -261,7 +261,8 @@
         "nixpkgs": "nixpkgs",
         "nvim-config": "nvim-config",
         "quickshell": "quickshell",
-        "qylock": "qylock"
+        "qylock": "qylock",
+        "yorha-grub": "yorha-grub"
       }
     },
     "systems": {
@@ -309,6 +310,22 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "yorha-grub": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1665169118,
+        "narHash": "sha256-XVzYDwJM7Q9DvdF4ZOqayjiYpasUeMhAWWcXtnhJ0WQ=",
+        "owner": "OliveThePuffin",
+        "repo": "yorha-grub-theme",
+        "rev": "4d9cd37baf56c4f5510cc4ff61be278f11077c81",
+        "type": "github"
+      },
+      "original": {
+        "owner": "OliveThePuffin",
+        "repo": "yorha-grub-theme",
         "type": "github"
       }
     }
