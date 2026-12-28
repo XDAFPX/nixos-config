@@ -1,5 +1,12 @@
 {  ... }: {
 	flake.nixosModules.locale_std = {
+
+		services.xserver.xkb = {
+			layout = "us,ua";
+			options = "grp:alt_shift_toggle,ctrl:nocaps";
+		};
+		console.useXkbConfig = true;
+
 		time.timeZone = "Europe/Kyiv";
 
 		i18n.defaultLocale = "en_US.UTF-8";
