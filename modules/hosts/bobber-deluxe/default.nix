@@ -9,12 +9,12 @@
       self.nixosModules.quickshell_desktop  
       self.nixosModules.pwr_performance  
       self.nixosModules.battery_cap  
+      self.nixosModules.dms_ly  
 	
 
       {
         networking.hostName = "bobber-deluxe";
         system.stateVersion = "26.05";
-        services.displayManager.ly.enable = true;   # login screen
       }
     ];
   };

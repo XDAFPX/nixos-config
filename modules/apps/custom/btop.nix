@@ -1,5 +1,12 @@
-{ inputs, ... }: {
-	flake.nixosModules.btop_app = { pkgs, ... }: {
-		{ programs.btop = { enable = true; settings.color_theme = "matugen"; }; }
-	};
-		 }
+{ ... }: {
+  flake.nixosModules.btop_app = {
+    home-manager.sharedModules = [
+      {
+        programs.btop = {
+          enable = true;
+          settings.color_theme = "matugen";
+        };
+      }
+    ];
+  };
+}
