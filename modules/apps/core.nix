@@ -7,7 +7,6 @@
       gcc
       gnumake
       cmake
-      btop
       curl
       wget
       ripgrep
@@ -15,6 +14,8 @@
       eza
       rsync
       inetutils
+      yazi
+      cmatrix
     ];
 
     # --- custom ---
@@ -24,6 +25,7 @@
       self.nixosModules.nvim_app
       self.nixosModules.fastfetch_app
       self.nixosModules.fish_app
+      self.nixosModules.btop_app
     ];
     
 
