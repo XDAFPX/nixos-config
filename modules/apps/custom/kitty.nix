@@ -5,7 +5,8 @@
     ];
 
     home-manager.sharedModules = [
-      { xdg.configFile."kitty".source = inputs.kitty-config; }
+      { xdg.configFile."kitty/kitty.conf".source = "${inputs.kitty-config}/kitty.conf"; }
     ];
+
   };
 }

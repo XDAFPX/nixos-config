@@ -91,13 +91,14 @@
       kdePackages.kdialog
     ];
 
+    #link config
+
     home-manager.sharedModules = [
       ../../../config/quickshell
       ../../../config/fonts
       ../../../config/fuzzel
       ../../../config/matugen
       ../../../config/wlogout
-     { programs.kitty.settings.include = "matugen-colors.conf"; }
     ];
   };
 }
