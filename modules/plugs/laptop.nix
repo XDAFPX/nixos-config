@@ -10,7 +10,7 @@
     powerManagement.enable = true;
     services.thermald.enable = true;
     powerManagement.powertop.enable = true;
-
+    services.power-profiles-daemon.enable = true;
     # --- lid ---
     services.logind.settings.Login = {
       HandleLidSwitch = "suspend";

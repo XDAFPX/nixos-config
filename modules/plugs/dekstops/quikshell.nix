@@ -13,8 +13,19 @@
       twemoji-color-font
     ];
 
+    services.desktopManager.plasma6.enable = true;
+    environment.plasma6.excludePackages = with pkgs.kdePackages; [
+      discover
+      elisa
+      spectacle
+      kwin
+      konsole
+      plasma-desktop
+      plasma-workspace
+    ];
+
     environment.systemPackages = with pkgs; [
-      # the shell itself (your friend's wrapper)
+      # the shell itself 
       (import ../../../config/quickshell/build.nix {
         inherit pkgs inputs;
         quickshell = pkgs.quickshell;

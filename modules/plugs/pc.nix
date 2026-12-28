@@ -4,6 +4,7 @@
     imports = [
       # --- CORE ---
       self.nixosModules.core
+      self.nixosModules.performance
 
 
       # --- APPS ---

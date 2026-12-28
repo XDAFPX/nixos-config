@@ -10,6 +10,11 @@
       nil
     ];
 
+    environment.variables = {
+      EDITOR = "nvim";
+      VISUAL = "nvim";
+    };
+
     home-manager.sharedModules = [
       { xdg.configFile."nvim".source = inputs.nvim-config; }
     ];

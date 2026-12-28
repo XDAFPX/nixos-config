@@ -4,16 +4,14 @@
     environment.systemPackages = with pkgs; [
 
       telegram-desktop
+      discord
+      obsidian
 
       mpv
       vlc
       ffmpeg
       imagemagick
 
-
-      libreoffice
-      obsidian
-      aseprite
     ];
 
     # --- custom ---
