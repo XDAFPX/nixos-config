@@ -4,6 +4,7 @@
     imports = [ 
     self.nixosModules.core
     self.nixosModules.server_apps
+    self.nixosModules.performance
     ];
 
     # users.users.gamer.openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAA..." ];
@@ -32,7 +33,7 @@
 
     # --- housekeeping ---
     services.fstrim.enable = true;
-    services.journald.extraConfig = "SystemMaxUse=500M";
+    services.journald.settings.Journal.SystemMaxUse = "250M";
 
   };
 }
