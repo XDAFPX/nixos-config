@@ -15,8 +15,9 @@
     
     # --- lid ---
     services.logind.settings.Login = {
-      HandleLidSwitch = "suspend";
-      HandleLidSwitchExternalPower = "lock";
+      HandleLidSwitch = "suspend";                 
+      HandleLidSwitchExternalPower = "ignore";     # for ssh
+      HandleLidSwitchDocked = "ignore";
     };
 
     # --- touchpad ---
