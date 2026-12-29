@@ -5,6 +5,7 @@
     self.nixosModules.core
     self.nixosModules.server_apps
     self.nixosModules.performance
+    self.nixosModules.smb
     ];
 
     # users.users.gamer.openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAA..." ];

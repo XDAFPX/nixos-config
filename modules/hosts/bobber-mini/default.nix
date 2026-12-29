@@ -11,6 +11,13 @@
         networking.hostName = "bobber-mini";
         system.stateVersion = "26.05";       
 
+	services.samba.settings.data = {
+	  path = "/data";
+	  "guest ok" = "yes";
+	  "read only" = "no";
+	  "force user" = "gamer";
+	};
+
 
 	networking.networkmanager.ensureProfiles.profiles.lan = {
 	  connection = {
