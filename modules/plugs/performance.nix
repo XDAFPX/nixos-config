@@ -8,7 +8,7 @@
 	};
 
 	boot.kernel.sysctl = {
-	  "vm.swappiness" = 70; 
+	  "vm.swappiness" = 150; 
 	  "vm.page-cluster" = 0;     
 	};
 	services.fstrim.enable = true; 
