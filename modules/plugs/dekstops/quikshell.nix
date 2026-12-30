@@ -99,20 +99,7 @@
       ../../../config/fuzzel
       ../../../config/matugen
       ../../../config/wlogout
-      ({ lib, config, ... }:
-  let
-    cfg = "${self}/dotfiles/illogical-impulse/config.json";
-    wall = (builtins.fromJSON (builtins.readFile cfg)).background.wallpaperPath;
-  in {
-    home.activation.seedShell = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ ! -e "$HOME/.config/illogical-impulse/config.json" ]; then
-        run install -Dm644 ${cfg} "$HOME/.config/illogical-impulse/config.json"
-      fi
-      if [ ! -e "${wall}" ]; then
-        run install -Dm644 ${self}/dotfiles/wallpapers/shell-wallpaper "${wall}"
-      fi
-    '';
-  })
+      ../../../config/illogical-impulse
     ];
   };
 }

@@ -12,6 +12,7 @@
       self.nixosModules.battery_cap  
       self.nixosModules.dm_sddm  
       self.nixosModules.gaming  
+      self.nixosModules.share_bobber-mini  
 	
 
       {
