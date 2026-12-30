@@ -31,6 +31,7 @@
     # --- apps ---
     imports = [
       self.nixosModules.core_apps
+      self.nixosModules.prt_server
     ];
   };
 }
