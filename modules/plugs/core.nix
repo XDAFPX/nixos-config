@@ -22,6 +22,20 @@
     # --- network ---
     networking.networkmanager.enable = true;
 
+    # announce your self so that anyone can reach
+    services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
+        settings.publish = {
+          "disable-publishing" = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+        };
+      };
+
+
+
     # --- services ---
     services.openssh = {
 	enable =true;

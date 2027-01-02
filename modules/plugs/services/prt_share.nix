@@ -13,16 +13,6 @@
       ];   # depends on your printer
     };
 
-    services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-        openFirewall = true;
-        settings.publish = {
-          "disable-publishing" = false;
-          disable-user-service-publishing = false;
-          publish-addresses = true;
-        };
-      };
     # services.ipp-usb.enable = true;    # driverless USB printing on newer printers
   };
 }
